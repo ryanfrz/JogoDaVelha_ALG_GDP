@@ -33,5 +33,5 @@ Estrutura do código
 - sairJogo	- Exibe o resumo final e encerra o programa
 
 Autores: 
-Ryan Gabriel Fernandes de Rezende
-Alan Felipe Vaz e Silva 
+- Ryan Gabriel Fernandes de Rezende
+- Alan Felipe Vaz e Silva 
