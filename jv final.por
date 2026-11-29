@@ -14,7 +14,6 @@ programa{
 		cadeia pausa
 		inteiro linha, coluna
 		inteiro rodada = 0
-		inteiro jogador
 		logico vencedor = verdadeiro
 		logico validPos = verdadeiro
 		//zerar a  velha
@@ -90,7 +89,14 @@ programa{
 					}enquanto(validPos)	
 					
 				}
-				se(velha[0][0] == jogador1 e velha[0][1] == jogador1 e velha[0][2] == jogador1 ou velha[1][0] == jogador1 e velha[1][1] == jogador1 e velha[1][2] == jogador1 ou velha[2][0] == jogador1 e velha[2][1] == jogador1 e velha[2][2] == jogador1 ou velha[0][0] == jogador1 e velha[1][1] == jogador1 e velha[2][2] == jogador1 ou velha[2][0] == jogador1 e velha[1][1] == jogador1 e velha[0][2] == jogador1){
+				se(velha[0][0] == jogador1 e velha[0][1] == jogador1 e velha[0][2] == jogador1 
+				ou velha[1][0] == jogador1 e velha[1][1] == jogador1 e velha[1][2] == jogador1 
+				ou velha[2][0] == jogador1 e velha[2][1] == jogador1 e velha[2][2] == jogador1 
+				ou velha[0][0] == jogador1 e velha[1][1] == jogador1 e velha[2][2] == jogador1 
+				ou velha[2][0] == jogador1 e velha[1][1] == jogador1 e velha[0][2] == jogador1
+				ou velha[0][0] == jogador1 e velha[1][0] == jogador1 e velha[2][0] == jogador1
+				ou velha[0][1] == jogador1 e velha[1][1] == jogador1 e velha[2][1] == jogador1
+				ou velha[0][2] == jogador1 e velha[1][2] == jogador1 e velha[2][2] == jogador1){
 					limpa()
 					desenhoTabuleiro(velha)
 					escreva("Jogador 1 venceu!\n")
@@ -100,7 +106,14 @@ programa{
 					venc[0]++
 					pare
 				}
-				se(velha[0][0] == jogador2 e velha[0][1] == jogador2 e velha[0][2] == jogador2 ou velha[1][0] == jogador2 e velha[1][1] == jogador2 e velha[1][2] == jogador2 ou velha[2][0] == jogador2 e velha[2][1] == jogador2 e velha[2][2] == jogador2 ou velha[0][0] == jogador2 e velha[1][1] == jogador2 e velha[2][2] == jogador2 ou velha[2][0] == jogador2 e velha[1][1] == jogador2 e velha[0][2] == jogador2){
+				se(velha[0][0] == jogador2 e velha[0][1] == jogador2 e velha[0][2] == jogador2 
+				ou velha[1][0] == jogador2 e velha[1][1] == jogador2 e velha[1][2] == jogador2 
+				ou velha[2][0] == jogador2 e velha[2][1] == jogador2 e velha[2][2] == jogador2 
+				ou velha[0][0] == jogador2 e velha[1][1] == jogador2 e velha[2][2] == jogador2 
+				ou velha[2][0] == jogador2 e velha[1][1] == jogador2 e velha[0][2] == jogador2
+				ou velha[0][0] == jogador2 e velha[1][0] == jogador2 e velha[2][0] == jogador2
+				ou velha[0][1] == jogador2 e velha[1][1] == jogador2 e velha[2][1] == jogador2
+				ou velha[0][2] == jogador2 e velha[1][2] == jogador2 e velha[2][2] == jogador2){
 					limpa()
 					desenhoTabuleiro(velha)
 					escreva("Jogador 2 venceu!\n")
@@ -126,7 +139,7 @@ programa{
 
 	funcao verPlacar(inteiro venc[]){
 		inteiro maisVitorias = 0
-		cadeia mVitorias, pausa
+		cadeia pausa
 		para(inteiro i = 0; i < 3; i++){
 			se(venc[i] > venc[maisVitorias]){
 				maisVitorias = i
@@ -190,10 +203,25 @@ programa{
 				}
 			}
 		}enquanto(sair)
-
-		jogador = esc
 		
-		retorne jogador
+		retorne esc
+	}
+
+	funcao sairJogo(inteiro placar[]){
+		inteiro somaJogos = 0
+		cadeia pausa
+		para(inteiro i = 0; i < 3; i++){
+			
+			somaJogos = somaJogos + placar[i]
+		}
+		limpa()
+		escreva("O total de partidas foi de: ", somaJogos, "!\n")
+		escreva("A quantidade de velhas é de: ", placar[2],"!\n")
+		
+		escreva("Saindo do programa!\n")
+		escreva("Pressione enter para continuar...\n")
+		leia(pausa)
+		
 	}
 
 	funcao menuInicio(cadeia velha[][], cadeia jogador1, cadeia jogador2, inteiro placar[]){
@@ -224,13 +252,7 @@ programa{
 				
 				//Sair do programa
 				caso 3:
-				
-					limpa()
-					escreva("Saindo do programa!\n")
-					para(inteiro i = 5; i > 0; i--){
-						escreva(i,"\n")
-						u.aguarde(450)
-					}
+					sairJogo(placar)
 					sair = falso
 				pare
 			}
@@ -238,8 +260,6 @@ programa{
 			
 		}enquanto(sair)
 	}
-
-	
 	
 	funcao inicio(){
 		cadeia velha[3][3], jogador1, jogador2
@@ -270,14 +290,3 @@ programa{
 		menuInicio(velha, jogador1, jogador2, placar)
 	}
 }
-/* $$$ Portugol Studio $$$ 
- * 
- * Esta seção do arquivo guarda informações do Portugol Studio.
- * Você pode apagá-la se estiver utilizando outro editor.
- * 
- * @POSICAO-CURSOR = 7095; 
- * @PONTOS-DE-PARADA = ;
- * @SIMBOLOS-INSPECIONADOS = ;
- * @FILTRO-ARVORE-TIPOS-DE-DADO = inteiro, real, logico, cadeia, caracter, vazio;
- * @FILTRO-ARVORE-TIPOS-DE-SIMBOLO = variavel, vetor, matriz, funcao;
- */
