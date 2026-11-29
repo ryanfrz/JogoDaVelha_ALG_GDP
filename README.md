@@ -24,13 +24,13 @@ Como jogar
 
 Estrutura do código
 
-inicio -	Inicializa o placar e define os símbolos dos jogadores
-escolhaJogador -	Permite ao Jogador 1 escolher X ou O
-menuInicio	- Menu principal (jogar, placar, sair)
-jogarVelha	- Controla uma partida completa: jogadas, validações e resultado
-desenhoTabuleiro	- Exibe o tabuleiro no console
-verPlacar	- Mostra o placar e quem lidera
-sairJogo	- Exibe o resumo final e encerra o programa
+- inicio -	Inicializa o placar e define os símbolos dos jogadores
+- escolhaJogador -	Permite ao Jogador 1 escolher X ou O
+- menuInicio	- Menu principal (jogar, placar, sair)
+- jogarVelha	- Controla uma partida completa: jogadas, validações e resultado
+- desenhoTabuleiro	- Exibe o tabuleiro no console
+- verPlacar	- Mostra o placar e quem lidera
+- sairJogo	- Exibe o resumo final e encerra o programa
 
 Autores: 
 Ryan Gabriel Fernandes de Rezende
